@@ -6,7 +6,6 @@ import (
 	"time"
 
 	http_util "github.com/zitadel/zitadel/internal/api/http"
-	"github.com/zitadel/zitadel/internal/api/ui/console"
 	"github.com/zitadel/zitadel/internal/api/ui/login"
 	"github.com/zitadel/zitadel/internal/command"
 	"github.com/zitadel/zitadel/internal/domain"
@@ -706,7 +705,6 @@ func (u *userNotifier) reducePasswordChanged(event eventstore.Event) (*handler.S
 				EventType:                     e.EventType,
 				NotificationType:              domain.NotificationTypeEmail,
 				MessageType:                   domain.PasswordChangeMessageType,
-				URLTemplate:                   console.LoginHintLink(origin, "{{.PreferredLoginName}}"),
 				UnverifiedNotificationChannel: true,
 			},
 			queue.WithQueueName(notification.QueueName),
