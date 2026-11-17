@@ -10,6 +10,10 @@ authenticate its owner in one ceremony. The account is bound only after the
 credential signature and required user verification pass; existing account-bound
 challenges retain their original behavior. No database migration is needed.
 
+The missing-translation warning retains the message ID and error type, but omits
+notification arguments and error text. Those can contain one-time credentials,
+including password-reset, verification, invitation and sign-in codes.
+
 Issuer, expiry,
 signature verification and API authorization remain enforced.
 

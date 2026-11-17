@@ -2,6 +2,7 @@ package i18n
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/grpc-ecosystem/go-grpc-middleware/util/metautils"
@@ -166,7 +167,7 @@ func localize(localizer *i18n.Localizer, id string, args map[string]interface{})
 		TemplateData: args,
 	})
 	if err != nil {
-		logging.WithFields("id", id, "args", args).WithError(err).Warnf("missing translation")
+		logging.WithFields("id", id, "errorType", fmt.Sprintf("%T", err)).Warnf("missing translation")
 		return id
 	}
 	return s
