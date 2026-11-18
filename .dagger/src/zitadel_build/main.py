@@ -1,7 +1,10 @@
 """Run the repository's existing Nx API build through the managed controller."""
+import json
 from typing import Annotated
 import dagger
 from dagger import DefaultPath, dag, function, object_type
+
+from . import image
 
 GO = 'golang@sha256:23ce71337b726608afb1bc00986e630a05034a87a87ea1fc2cd1ae5cf33387eb'
 NODE = 'node@sha256:2f0e17f8955e766e776ae16d3ac47519ca3edf47c07e5c1423527926fdd5d568'
@@ -9,11 +12,11 @@ NODE = 'node@sha256:2f0e17f8955e766e776ae16d3ac47519ca3edf47c07e5c1423527926fdd5
 
 @object_type
 class ZitadelBuild:
-    def container(self, source_inputs, source_identity, platform):
+    def container(self, source_inputs, source_identity, platform, *, native=True):
         if platform not in {'linux/amd64', 'linux/arm64'}:
             raise ValueError('macOS uses the enrolled native worker')
         node = dag.container(platform=dagger.Platform(platform)).from_(NODE)
-        return (dag.container(platform=dagger.Platform(platform)).from_(GO)
+        container = (dag.container(platform=dagger.Platform(platform)).from_(GO)
                 .with_exec(['sh', '-ec', 'apt-get update && apt-get install -y --no-install-recommends python3 git unzip && rm -rf /var/lib/apt/lists/*'])
                 .with_directory('/usr/local', node.directory('/usr/local'))
                 .with_exec(['corepack', 'enable', 'pnpm'])
@@ -42,16 +45,30 @@ class ZitadelBuild:
                             source_identity])
                 .with_exec(['chown', '-R', '1000:1000', '/source', '/go', '/cache/go-build', '/pnpm'])
                 .with_user('1000:1000')
-                .with_workdir('/source')
-                .with_exec(['python3', '.dagger/prepare.py'])
-                .with_exec(['pnpm', 'install', '--frozen-lockfile', '--store-dir', '/pnpm']))
+                .with_workdir('/source'))
+        if native:
+            container = container.with_exec(['python3', '.dagger/prepare.py'])
+        return container.with_exec(['pnpm', 'install', '--frozen-lockfile', '--store-dir', '/pnpm'])
 
     @function
-    async def test(self, platform: str, source_inputs: dagger.Directory, source_identity: str,
-                   source: Annotated[dagger.Directory, DefaultPath('/')], variables: str = '{}') -> str:
+    async def test(
+        self, platform: str, source_inputs: dagger.Directory, source_identity: str,
+        source: Annotated[dagger.Directory, DefaultPath('/')], variables: str = '{}',
+        native: bool = True,
+    ) -> str:
         if variables != '{}':
             raise ValueError('This recipe has no build-variable overrides')
-        return await self.container(source_inputs, source_identity, platform).with_exec(['pnpm', 'nx', 'run', '@zitadel/api:test-unit']).stdout()
+        container = self.container(source_inputs, source_identity, platform, native=native)
+        return await container.with_exec(['pnpm', 'nx', 'run', '@zitadel/api:test-unit']).stdout()
+
+    @function
+    async def test_hosted(
+        self, platform: str, source_inputs: dagger.Directory, source_identity: str,
+        source: Annotated[dagger.Directory, DefaultPath('/')], variables: str = '{}',
+    ) -> str:
+        return await self.test(
+            platform, source_inputs, source_identity, source, variables, native=False,
+        )
 
     @function
     def build(self, platform: str, source_inputs: dagger.Directory, source_identity: str,
@@ -62,3 +79,40 @@ class ZitadelBuild:
                 .with_exec(['pnpm', 'nx', 'run', '@zitadel/api:build'])
                 .with_exec(['python3', '.dagger/package.py'])
                 .directory('/source/dist-native'))
+
+    @function
+    def build_image(
+        self, platform: str, source_inputs: dagger.Directory, source_identity: str,
+        source: Annotated[dagger.Directory, DefaultPath('/')], variables: str = '{}',
+    ) -> dagger.Directory:
+        if platform != 'linux/amd64' or variables != '{}':
+            raise ValueError('The image recipe requires linux/amd64 and no build variables')
+        hosted = (self.container(source_inputs, source_identity, platform, native=False)
+                  .with_exec(['pnpm', 'nx', 'run', '@zitadel/api:build-linux']))
+        commit = json.loads(source_identity)['commit_sha']
+        archive = image.package(hosted, platform, commit).as_tarball()
+        return dag.directory().with_file(image.ARCHIVE, archive)
+
+    @function
+    async def test_image(
+        self, platform: str, source_inputs: dagger.Directory, source_identity: str,
+        source: Annotated[dagger.Directory, DefaultPath('/')], variables: str = '{}',
+    ) -> str:
+        output = self.build_image(platform, source_inputs, source_identity, source, variables)
+        built = dag.container(platform=dagger.Platform(platform)).import_(output.file(image.ARCHIVE))
+        if await built.platform() != dagger.Platform(platform):
+            raise ValueError('The built Zitadel image must use linux/amd64')
+        for path in ('/app/zitadel', '/app/share/LICENSE', '/app/share/SYSTEM-PROVIDER.md',
+                     '/etc/passwd', '/etc/ssl/certs/ca-certificates.crt'):
+            if await built.file(path).size() <= 0:
+                raise ValueError('The built Zitadel image lacks ' + path)
+        return json.dumps({'image_build_verified': True}, sort_keys=True)
+
+    @function
+    async def publish_image(
+        self, platform: str, artifacts: dagger.Directory, execution: str,
+        registry_token: dagger.Secret, secret_versions: str, variables: str = '{}',
+    ) -> str:
+        return await image.publish(
+            platform, artifacts, execution, registry_token, secret_versions, variables,
+        )

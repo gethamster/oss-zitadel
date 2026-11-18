@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "module": ".",
+  "build": "build-image",
+  "checks": {
+    "test": "test-hosted",
+    "image": "test-image"
+  },
+  "variables_argument": "variables",
+  "source_argument": "source-identity",
+  "inputs_argument": "source-inputs",
+  "publication": {
+    "function": "publish-image",
+    "variables_argument": "variables",
+    "secret_arguments": {
+      "REGISTRY_TOKEN": "registry-token"
+    },
+    "secret_versions_argument": "secret-versions"
+  },
+  "source_paths": [
+    ".dagger",
+    ".npmrc",
+    ".nvmrc",
+    ".nxignore",
+    ".releaserc.js",
+    "apps",
+    "backend",
+    "cmd",
+    "console",
+    "internal",
+    "openapi",
+    "packages",
+    "pkg",
+    "proto",
+    "statik",
+    "tests",
+    "main.go",
+    "go.mod",
+    "go.sum",
+    "nx.json",
+    "project.json",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "buf.gen.yaml",
+    "buf.work.yaml",
+    "LICENSE",
+    "LICENSING.md",
+    "SYSTEM-PROVIDER.md",
+    "dagger.json"
+  ]
+}
