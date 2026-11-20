@@ -1,9 +1,12 @@
 package types
 
 import (
+	"encoding/base64"
 	"os"
 	"strings"
 	"testing"
+
+	"sigs.k8s.io/yaml"
 
 	"github.com/zitadel/zitadel/internal/domain"
 	"github.com/zitadel/zitadel/internal/notification/templates"
@@ -22,8 +25,8 @@ func TestSendPasswordChangeWithoutLink(t *testing.T) {
 		if len(args) != 0 {
 			t.Fatalf("unexpected password-change arguments: %v", args)
 		}
-		checkEmailAction(t, "template.html", url)
-		checkEmailAction(t, "template.mjml", url)
+		checkEmailAction(t, defaultEmailTemplate(t), url)
+		checkEmailAction(t, staticTemplate(t, "template.mjml"), url)
 		return nil
 	})
 	if err := notify.SendPasswordChange(); err != nil {
@@ -35,28 +38,61 @@ func TestSendPasswordChangeWithoutLink(t *testing.T) {
 }
 
 func TestEmailAction(t *testing.T) {
-	for _, filename := range []string{"template.html", "template.mjml"} {
-		t.Run(filename, func(t *testing.T) {
-			checkEmailAction(t, filename, "")
-			checkEmailAction(t, filename, "https://accounts.example.com/recover?code=example")
+	for name, source := range map[string]string{
+		"defaults.yaml": defaultEmailTemplate(t),
+		"template.mjml": staticTemplate(t, "template.mjml"),
+	} {
+		t.Run(name, func(t *testing.T) {
+			checkEmailAction(t, source, "")
+			checkEmailAction(t, source, "https://accounts.example.com/recover?code=example")
 		})
 	}
 }
 
-func checkEmailAction(t *testing.T, filename, url string) {
+// defaultEmailTemplate returns the template that setup stores for a new instance
+// and that the notification worker renders: DefaultInstance.EmailTemplate in cmd/defaults.yaml.
+func defaultEmailTemplate(t *testing.T) string {
+	t.Helper()
+
+	content, err := os.ReadFile("../../../cmd/defaults.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var defaults struct {
+		DefaultInstance struct {
+			EmailTemplate string `json:"EmailTemplate"`
+		} `json:"DefaultInstance"`
+	}
+	if err = yaml.Unmarshal(content, &defaults); err != nil {
+		t.Fatal(err)
+	}
+	source, err := base64.StdEncoding.DecodeString(defaults.DefaultInstance.EmailTemplate)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(source)
+}
+
+func staticTemplate(t *testing.T, filename string) string {
 	t.Helper()
 
 	source, err := os.ReadFile("../static/templates/" + filename)
 	if err != nil {
 		t.Fatal(err)
 	}
+	return string(source)
+}
+
+func checkEmailAction(t *testing.T, source, url string) {
+	t.Helper()
+
 	data := struct {
 		templates.TemplateData
 		IncludeLogo bool
 	}{TemplateData: templates.TemplateData{
 		URL: url, Text: "Existing notification body.", ButtonText: "Existing action",
 	}}
-	rendered, err := templates.GetParsedTemplate(string(source), data)
+	rendered, err := templates.GetParsedTemplate(source, data)
 	if err != nil {
 		t.Fatal(err)
 	}
