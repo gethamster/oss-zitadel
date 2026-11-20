@@ -37,6 +37,12 @@ func TestSendPasswordChangeWithoutLink(t *testing.T) {
 	}
 }
 
+func TestDefaultEmailTemplateMatchesStaticTemplate(t *testing.T) {
+	if defaultEmailTemplate(t) != staticTemplate(t, "template.html") {
+		t.Fatal("DefaultInstance.EmailTemplate in cmd/defaults.yaml differs from internal/notification/static/templates/template.html")
+	}
+}
+
 func TestEmailAction(t *testing.T) {
 	for name, source := range map[string]string{
 		"defaults.yaml": defaultEmailTemplate(t),
