@@ -200,6 +200,7 @@ type Steps struct {
 	s78UniqueConstraintOwners               *UniqueConstraintOwners
 	s80Users14InstanceResourceOwnerIndex    *Users14InstanceResourceOwnerIndex
 	BackfillUniqueConstraintOwners          *BackfillUniqueConstraintOwners
+	replaceDefaultEmailTemplate             *ReplaceDefaultEmailTemplate
 }
 
 func NewSteps(ctx context.Context, v *viper.Viper) (*Steps, error) {

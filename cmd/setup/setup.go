@@ -338,6 +338,7 @@ func Setup(ctx context.Context, config *Config, steps *Steps, masterKey string) 
 
 	commands, _, _, _ := startCommandsQueries(ctx, eventstoreClient, eventstoreV4, dbClient, masterKey, config, httpClient)
 	steps.s59SetupWebkeys = &SetupWebkeys{eventstore: eventstoreClient, commands: commands}
+	steps.replaceDefaultEmailTemplate = &ReplaceDefaultEmailTemplate{eventstore: eventstoreClient, commands: commands, template: config.DefaultInstance.EmailTemplate, previous: previousDefaultEmailTemplateSHA256}
 
 	repeatableSteps := []migration.RepeatableMigration{
 		&externalConfigChange{
@@ -401,6 +402,7 @@ func Setup(ctx context.Context, config *Config, steps *Steps, masterKey string) 
 		steps.s73FixUserGrantRoles,
 		steps.s74Apps7OIDCConfigsAddRegistrationToken,
 		steps.s75Apps7OIDCConfigsAddAppLinkConfig,
+		steps.replaceDefaultEmailTemplate, // this step needs commands.
 	} {
 		setupErr = executeMigration(ctx, eventstoreClient, step, "migration failed")
 		if setupErr != nil {
