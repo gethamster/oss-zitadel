@@ -72,6 +72,8 @@ func (mig *ReplaceDefaultEmailTemplate) Execute(ctx context.Context, _ eventstor
 
 func (mig *ReplaceDefaultEmailTemplate) isPreviousDefault(stored []byte) bool {
 	sum := sha256.Sum256(stored)
+	// A hash match alone is not enough: if the stored template already equals the configured
+	// default, ChangeDefaultMailTemplate refuses with NotChanged and setup would stop.
 	return hex.EncodeToString(sum[:]) == mig.previous && !bytes.Equal(stored, mig.template)
 }
 

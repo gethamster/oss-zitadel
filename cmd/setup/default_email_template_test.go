@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
+	"errors"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -26,10 +27,15 @@ type changedTemplate struct {
 
 type recordingTemplateChanger struct {
 	changed []changedTemplate
+	failFor string
 }
 
 func (c *recordingTemplateChanger) ChangeDefaultMailTemplate(ctx context.Context, policy *domain.MailTemplate) (*domain.MailTemplate, error) {
-	c.changed = append(c.changed, changedTemplate{authz.GetInstance(ctx).InstanceID(), policy.Template})
+	instanceID := authz.GetInstance(ctx).InstanceID()
+	if instanceID == c.failFor {
+		return nil, errors.New("change refused")
+	}
+	c.changed = append(c.changed, changedTemplate{instanceID, policy.Template})
 	return policy, nil
 }
 
@@ -37,7 +43,6 @@ func TestReplaceDefaultEmailTemplate_Execute(t *testing.T) {
 	previous := []byte("previous default")
 	current := []byte("current default")
 	customised := []byte("customised by hand")
-	sum := sha256.Sum256(previous)
 
 	stored := func(command eventstore.Command) eventstore.Event {
 		data, err := eventstore.EventData(command)
@@ -65,7 +70,10 @@ func TestReplaceDefaultEmailTemplate_Execute(t *testing.T) {
 		name      string
 		instances []string
 		events    [][]eventstore.Event
+		previous  []byte
+		failFor   string
 		want      []changedTemplate
+		wantErr   string
 	}{
 		{
 			name:      "previous default is replaced",
@@ -94,6 +102,23 @@ func TestReplaceDefaultEmailTemplate_Execute(t *testing.T) {
 			events:    [][]eventstore.Event{{added("i1", previous), changed("i1", current)}},
 		},
 		{
+			name:      "previous hash matching the current template is not changed",
+			instances: []string{"i1"},
+			events:    [][]eventstore.Event{{added("i1", current)}},
+			previous:  current,
+		},
+		{
+			name:      "a refused change stops the step at that instance",
+			instances: []string{"i1", "i2", "i3"},
+			events: [][]eventstore.Event{
+				{added("i1", previous)},
+				{added("i2", previous)},
+			},
+			failFor: "i2",
+			want:    []changedTemplate{{"i1", current}},
+			wantErr: "instance i2",
+		},
+		{
 			name:      "only instances storing the previous default are replaced",
 			instances: []string{"i1", "i2", "i3"},
 			events: [][]eventstore.Event{
@@ -110,15 +135,25 @@ func TestReplaceDefaultEmailTemplate_Execute(t *testing.T) {
 			for _, events := range tt.events {
 				repo.ExpectFilterEvents(events...)
 			}
-			changer := new(recordingTemplateChanger)
+			changer := &recordingTemplateChanger{failFor: tt.failFor}
+			matching := previous
+			if tt.previous != nil {
+				matching = tt.previous
+			}
+			matchingSum := sha256.Sum256(matching)
 			mig := &ReplaceDefaultEmailTemplate{
 				eventstore: eventstore.NewEventstore(&eventstore.Config{Querier: repo.MockQuerier, Pusher: repo.MockPusher}),
 				commands:   changer,
 				template:   current,
-				previous:   hex.EncodeToString(sum[:]),
+				previous:   hex.EncodeToString(matchingSum[:]),
 			}
 
-			require.NoError(t, mig.Execute(context.Background(), nil))
+			err := mig.Execute(context.Background(), nil)
+			if tt.wantErr != "" {
+				require.ErrorContains(t, err, tt.wantErr)
+			} else {
+				require.NoError(t, err)
+			}
 			assert.Equal(t, tt.want, changer.changed)
 		})
 	}
