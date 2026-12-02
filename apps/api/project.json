@@ -95,7 +95,7 @@
                 "build-console"
             ],
             "cache": true,
-            "command": "bash -c 'CGO_ENABLED=0 GOOS=linux go build -o .artifacts/bin/linux/$(go env GOARCH)/zitadel.local -ldflags=\"-s -w\"'",
+            "command": "bash -c 'CGO_ENABLED=0 GOOS=linux go build -trimpath -o .artifacts/bin/linux/$(go env GOARCH)/zitadel.local -ldflags=\"-s -w\"'",
             "inputs": [
                 {
                     "runtime": "go env GOARCH"
