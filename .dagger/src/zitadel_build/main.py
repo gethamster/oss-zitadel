@@ -36,6 +36,10 @@ class ZitadelBuild:
                 .with_mounted_cache('/cache/nx', dag.cache_volume('zitadel-nx-' + platform), owner='1000:1000')
                 .with_env_variable('NX_CACHE_DIRECTORY', '/cache/nx')
                 .with_mounted_cache('/pnpm', dag.cache_volume('zitadel-pnpm'), owner='1000:1000')
+                # corepack downloads pnpm on first use as the builder; its default cache under
+                # HOME was refused once (EACCES on /home/builder/.cache), so it gets its own.
+                .with_mounted_cache('/cache/corepack', dag.cache_volume('zitadel-corepack'), owner='1000:1000')
+                .with_env_variable('COREPACK_HOME', '/cache/corepack')
                 .with_file('/inputs/source.bundle', source_inputs.file('source.bundle'))
                 .with_exec(['git', 'clone', '--quiet', '/inputs/source.bundle', '/source'])
                 .with_exec(['python3', '-c',
@@ -102,6 +106,8 @@ class ZitadelBuild:
         built = dag.container(platform=dagger.Platform(platform)).import_(output.file(image.ARCHIVE))
         if await built.platform() != dagger.Platform(platform):
             raise ValueError('The built Zitadel image must use linux/amd64')
+        if image.layer_count(await output.file(image.ARCHIVE).export('/tmp/' + image.ARCHIVE)) != 1:
+            raise ValueError('The built Zitadel image must be a single layer')
         for path in ('/app/zitadel', '/app/share/LICENSE', '/app/share/SYSTEM-PROVIDER.md',
                      '/etc/passwd', '/etc/ssl/certs/ca-certificates.crt'):
             if await built.file(path).size() <= 0:

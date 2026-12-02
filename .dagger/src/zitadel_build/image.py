@@ -1,6 +1,7 @@
 """Package and publish the retained API image using the managed publication contract."""
 import json
 import re
+import tarfile
 
 import dagger
 from dagger import dag
@@ -20,12 +21,34 @@ def package(built, platform, commit):
         dockerfile='apps/api/Dockerfile', platform=dagger.Platform(platform),
         build_args=[dagger.BuildArg(name=key, value=value) for key, value in arguments.items()],
     )
-    return (image.with_file('/app/share/LICENSE', built.file('/source/LICENSE'))
-            .with_file('/app/share/SYSTEM-PROVIDER.md', built.file('/source/SYSTEM-PROVIDER.md'))
-            .with_label('org.opencontainers.image.source', SOURCE)
+    image = (image.with_file('/app/share/LICENSE', built.file('/source/LICENSE'))
+             .with_file('/app/share/SYSTEM-PROVIDER.md', built.file('/source/SYSTEM-PROVIDER.md')))
+    return (flatten(image, platform).with_label('org.opencontainers.image.source', SOURCE)
             .with_label('org.opencontainers.image.revision', commit)
             .with_label('org.opencontainers.image.version', commit)
             .with_label('org.opencontainers.image.licenses', 'AGPL-3.0-only'))
+
+
+def flatten(image, platform):
+    """One layer holding only the final files: no build stages or replaced files behind it.
+
+    Copying the filesystem onto an empty directory makes a single snapshot, so the image
+    carries no earlier layer. The Dockerfile's runtime settings are set again on it."""
+    root = dag.directory().with_directory('.', image.rootfs())
+    return (dag.container(platform=dagger.Platform(platform)).with_rootfs(root)
+            .with_user('zitadel')
+            .with_exposed_port(8080)
+            .with_entrypoint(['/app/zitadel']))
+
+
+def layer_count(archive):
+    """The layers of the single image in an OCI archive."""
+    with tarfile.open(archive) as bundle:
+        read = lambda digest: json.load(bundle.extractfile('blobs/sha256/' + digest.split(':', 1)[1]))
+        manifest = read(json.load(bundle.extractfile('index.json'))['manifests'][0]['digest'])
+        while 'manifests' in manifest:
+            manifest = read(manifest['manifests'][0]['digest'])
+        return len(manifest['layers'])
 
 
 def publication_inputs(platform, execution, secret_versions, variables):

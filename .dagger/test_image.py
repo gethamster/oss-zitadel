@@ -20,7 +20,32 @@ VERSIONS = json.dumps({'REGISTRY_TOKEN': {'id': 'fixture', 'revision': 1}})
 VARIABLES = json.dumps({'REGISTRY_IMAGE': REGISTRY})
 
 
+def oci_archive(path, layers, nested):
+    import hashlib, io, tarfile
+    blobs = {}
+    def blob(value):
+        data = json.dumps(value).encode()
+        digest = 'sha256:' + hashlib.sha256(data).hexdigest()
+        blobs[digest] = data
+        return {'digest': digest}
+    manifest = blob({'config': {'digest': 'sha256:' + '0' * 64}, 'layers': [{}] * layers})
+    if nested:
+        manifest = blob({'manifests': [manifest]})
+    index = json.dumps({'manifests': [manifest]}).encode()
+    with tarfile.open(path, 'w') as bundle:
+        for name, data in [('index.json', index)] + [('blobs/sha256/' + d.split(':')[1], v) for d, v in blobs.items()]:
+            info = tarfile.TarInfo(name); info.size = len(data); bundle.addfile(info, io.BytesIO(data))
+
+
 class ImageTests(unittest.IsolatedAsyncioTestCase):
+    def test_layer_count(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            for layers, nested in ((1, False), (5, True)):
+                path = Path(temp) / f'{layers}.tar'
+                oci_archive(path, layers, nested)
+                self.assertEqual(image.layer_count(path), layers)
+
     def test_immutable_tag(self):
         selected = image.publication_inputs('linux/amd64', EXECUTION, VERSIONS, VARIABLES)
         self.assertEqual(selected, (COMMIT, REGISTRY, REGISTRY + ':' + COMMIT + '-amd64-' + BUILD))
@@ -110,12 +135,20 @@ class ImageTests(unittest.IsolatedAsyncioTestCase):
         built = Mock()
         built.platform = AsyncMock(return_value='linux/amd64')
         built.file.return_value.size = AsyncMock(return_value=1)
-        with patch.object(builder, 'build_image'):
-            with patch('zitadel_build.main.dag.container') as container:
-                container.return_value.import_.return_value = built
-                result = await builder.test_image('linux/amd64', Mock(), '{}', Mock())
-        self.assertTrue(json.loads(result)['image_build_verified'])
-        self.assertEqual(built.file.call_count, 5)
+        for layers, verified in ((1, True), (3, False)):
+            with self.subTest(layers=layers), patch.object(builder, 'build_image') as build:
+                build.return_value.file.return_value.export = AsyncMock(return_value='/tmp/x.tar')
+                with patch('zitadel_build.main.dag.container') as container, \
+                        patch('zitadel_build.main.image.layer_count', return_value=layers):
+                    container.return_value.import_.return_value = built
+                    built.file.reset_mock()
+                    if not verified:
+                        with self.assertRaisesRegex(ValueError, 'single layer'):
+                            await builder.test_image('linux/amd64', Mock(), '{}', Mock())
+                        continue
+                    result = await builder.test_image('linux/amd64', Mock(), '{}', Mock())
+                self.assertTrue(json.loads(result)['image_build_verified'])
+                self.assertEqual(built.file.call_count, 5)
 
 
 class PublicationTests(unittest.IsolatedAsyncioTestCase):
