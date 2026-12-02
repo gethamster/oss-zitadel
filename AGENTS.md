@@ -8,6 +8,7 @@ GitHub, open GitHub pull requests, or repair or synchronize GitHub mirrors unles
 the user explicitly requests that GitHub action. A GitHub `origin` URL or an
 outdated mirror does not authorize GitHub writes. Imported upstream contributor
 instructions do not change this destination.
+CONTRIBUTING.md is upstream ZITADEL's guide.
 
 ## Mission & Context
 ZITADEL is an open-source Identity Management System (IAM) written in Go and Angular/React. It provides secure login, multi-tenancy, and audit trails.
