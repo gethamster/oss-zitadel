@@ -1,5 +1,10 @@
 # Contributing to Zitadel
 
+> [!NOTE]
+> Hamster's modified build of [ZITADEL](https://github.com/zitadel/zitadel). Fixes not specific
+> to this build go upstream; open issues here only for problems specific to it (see
+> [SYSTEM-PROVIDER.md](SYSTEM-PROVIDER.md)). Report vulnerabilities through [SECURITY.md](SECURITY.md).
+
 > [!IMPORTANT]
 > Thank you for contributing to ZITADEL. Our engineering team is currently focused on building the [next generation of ZITADEL](https://github.com/zitadel/nextgen), which means our capacity to review community pull requests for the current codebase is limited.
 > We cannot guarantee that a pull request will be reviewed or merged, even if it is well prepared. Before investing time in a larger change, please open an issue or discussion so we can confirm whether it aligns with our current direction.

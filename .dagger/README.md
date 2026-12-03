@@ -37,8 +37,8 @@ it never waits for a native build or reads a native artifact.
 provider notice, user database and CA bundle.
 
 The `publish-image` action imports the retained OCI archive without compiling.
-Its publication variables select `REGISTRY_IMAGE`; the hosted enrollment selects
-`us-central1-docker.pkg.dev/oss-foundry/dashboard/zitadel`. It accepts the existing
+Its publication variables select `REGISTRY_IMAGE`, for example
+`REGION-docker.pkg.dev/PROJECT/REPOSITORY/zitadel`. It accepts the existing
 `REGISTRY_TOKEN` publication credential and versioned secret contract. The tag is
 `<source commit>-amd64-<build id>` and the returned reference is digest-pinned.
 The retained archive's actual platform must be `linux/amd64`; a mismatch is
@@ -50,7 +50,7 @@ The separate image project needs `kubernetes_preview` enrollment for component
 System tooling repository, and `source_repository` pointing to canonical
 oss-zitadel. Existing native/R2 projects remain unchanged.
 
-- `source_repository` requires the supporting oss-sre revision to be running on the controller before enrollment.
+- `source_repository` requires a controller that supports it before enrollment.
 - The checkout must have the canonical oss-zitadel origin; ancestry proves membership in that checkout's main, not its repository identity.
 - An image in the registry is not an accepted release; acceptance happens at the signed point.
 
