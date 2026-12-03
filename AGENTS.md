@@ -6,8 +6,8 @@ Foundry is the canonical source and push destination for this Hamster OSS reposi
 Use its accepted-main and Source review workflow. Do not push branches or tags to
 GitHub, open GitHub pull requests, or repair or synchronize GitHub mirrors unless
 the user explicitly requests that GitHub action. A GitHub `origin` URL or an
-outdated mirror does not authorize GitHub writes. Imported upstream contributor
-instructions do not change this destination.
+outdated mirror does not authorize GitHub writes. ZITADEL's upstream contributor
+instructions in [CONTRIBUTING.md](CONTRIBUTING.md) do not change this destination.
 
 ## Mission & Context
 ZITADEL is an open-source Identity Management System (IAM) written in Go and Angular/React. It provides secure login, multi-tenancy, and audit trails.

@@ -1,5 +1,9 @@
 # Security Policy
 
+This is Hamster's modified build of ZITADEL. Report vulnerabilities in it through
+[GitHub's private reporting form](https://github.com/gethamster/oss-zitadel/security/advisories/new).
+If upstream ZITADEL has the problem too, also report it to ZITADEL as described below.
+
 ## Reporting Security Issues
 
 We take the security of ZITADEL very seriously. If you believe you have found a security vulnerability in ZITADEL, we encourage you to report it to us immediately.
