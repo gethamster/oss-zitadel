@@ -1416,27 +1416,27 @@ DefaultInstance:
       ButtonText: Login
     - MessageTextType: InitCode
       Language: en
-      Title: Zitadel - Initialize User
-      PreHeader: Initialize User
-      Subject: Initialize User
+      Title: Set up your account
+      PreHeader: Set up your account
+      Subject: Set up your account
       Greeting: Hello {{.DisplayName}},
-      Text: This user was created in Zitadel. Use the username {{.PreferredLoginName}} to login. Please click the button below to finish the initialization process. (Code {{.Code}}) If you didn't ask for this mail, please ignore it.
-      ButtonText: Finish initialization
+      Text: Your account ({{.PreferredLoginName}}) is ready. Use the button below to finish setting it up, or enter code {{.Code}}. If you weren't expecting this, you can ignore this email.
+      ButtonText: Set up account
     - MessageTextType: PasswordReset
       Language: en
-      Title: Zitadel - Reset password
-      PreHeader: Reset password
-      Subject: Reset password
+      Title: Reset your password
+      PreHeader: Reset your password
+      Subject: Reset your password
       Greeting: Hello {{.DisplayName}},
-      Text: We received a password reset request. Please use the button below to reset your password. (Code {{.Code}}) If you didn't ask for this mail, please ignore it.
+      Text: Use the button below to reset your password, or enter code {{.Code}}. If you didn't request this, you can ignore this email.
       ButtonText: Reset password
     - MessageTextType: VerifyEmail
       Language: en
-      Title: Zitadel - Verify email
-      PreHeader: Verify email
-      Subject: Verify email
+      Title: Verify your email
+      PreHeader: Verify your email
+      Subject: Verify your email
       Greeting: Hello {{.DisplayName}},
-      Text: A new email has been added. Please use the button below to verify your email. (Code {{.Code}}) If you didn't add a new email, please ignore this email.
+      Text: Use the button below to verify your email address, or enter code {{.Code}}. If you didn't request this, you can ignore this email.
       ButtonText: Verify email
     - MessageTextType: VerifyPhone
       Language: en
@@ -1448,19 +1448,19 @@ DefaultInstance:
       ButtonText: Verify phone
     - MessageTextType: DomainClaimed
       Language: en
-      Title: Zitadel - Domain has been claimed
-      PreHeader: Change email/username
-      Subject: Domain has been claimed
+      Title: Your sign-in has changed
+      PreHeader: Your sign-in has changed
+      Subject: Your sign-in has changed
       Greeting: Hello {{.DisplayName}},
-      Text: The domain {{.Domain}} has been claimed by an organization. Your current user {{.UserName}} is not part of this organization. Therefore you'll have to change your email when you login. We have created a temporary username ({{.TempUsername}}) for this login.
-      ButtonText: Login
+      Text: "{{.Domain}} was claimed by an organization. Sign in with temporary username {{.TempUsername}} to update your email address."
+      ButtonText: Sign in
     - MessageTextType: PasswordChange
       Language: en
-      Title: ZITADEL - Password of user has changed
-      PreHeader: Change password
-      Subject: Password of user has changed
+      Title: Password changed
+      PreHeader: Password changed
+      Subject: Password changed
       Greeting: Hello {{.DisplayName}},
-      Text: The password of your user has changed. If this change was not done by you, please be advised to immediately reset your password.
+      Text: Your password was changed. If you didn't make this change, reset your password immediately.
       ButtonText: Login
 
   # Once a feature is set on the instance (true or false), system level feature settings
