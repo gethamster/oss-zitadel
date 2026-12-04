@@ -30,7 +30,7 @@ import (
 )
 
 func Test_userNotifierLegacy_reduceInitCodeAdded(t *testing.T) {
-	expectMailSubject := "Initialize User"
+	expectMailSubject := "Set up your account"
 	tests := []struct {
 		name string
 		test func(*gomock.Controller, *mock.MockQueries, *mock.MockCommands) (fields, args, wantLegacy)
@@ -295,7 +295,7 @@ func Test_userNotifierLegacy_reduceInitCodeAdded(t *testing.T) {
 }
 
 func Test_userNotifierLegacy_reduceEmailCodeAdded(t *testing.T) {
-	expectMailSubject := "Verify email"
+	expectMailSubject := "Verify your email"
 	tests := []struct {
 		name string
 		test func(*gomock.Controller, *mock.MockQueries, *mock.MockCommands) (fields, args, wantLegacy)
@@ -608,7 +608,7 @@ func Test_userNotifierLegacy_reduceEmailCodeAdded(t *testing.T) {
 }
 
 func Test_userNotifierLegacy_reducePasswordCodeAdded(t *testing.T) {
-	expectMailSubject := "Reset password"
+	expectMailSubject := "Reset your password"
 	tests := []struct {
 		name string
 		test func(*gomock.Controller, *mock.MockQueries, *mock.MockCommands) (fields, args, wantLegacy)
@@ -862,7 +862,7 @@ func Test_userNotifierLegacy_reducePasswordCodeAdded(t *testing.T) {
 			name: "external code",
 			test: func(ctrl *gomock.Controller, queries *mock.MockQueries, commands *mock.MockCommands) (f fields, a args, w wantLegacy) {
 				givenTemplate := "{{.URL}}"
-				expectContent := "We received a password reset request. Please use the button below to reset your password. (Code ) If you didn't ask for this mail, please ignore it."
+				expectContent := "Use the button below to reset your password, or enter code . If you didn't request this, you can ignore this email."
 				w.messageSMS = &wantLegacySMS{
 					sms: &messages.SMS{
 						SenderPhoneNumber:    "senderNumber",
@@ -901,7 +901,7 @@ func Test_userNotifierLegacy_reducePasswordCodeAdded(t *testing.T) {
 			name: "cancel error, no reduce error expected",
 			test: func(ctrl *gomock.Controller, queries *mock.MockQueries, commands *mock.MockCommands) (f fields, a args, w wantLegacy) {
 				givenTemplate := "{{.URL}}"
-				expectContent := "We received a password reset request. Please use the button below to reset your password. (Code ) If you didn't ask for this mail, please ignore it."
+				expectContent := "Use the button below to reset your password, or enter code . If you didn't request this, you can ignore this email."
 				w.messageSMS = &wantLegacySMS{
 					sms: &messages.SMS{
 						SenderPhoneNumber:    "senderNumber",
@@ -961,7 +961,7 @@ func Test_userNotifierLegacy_reducePasswordCodeAdded(t *testing.T) {
 }
 
 func Test_userNotifierLegacy_reduceDomainClaimed(t *testing.T) {
-	expectMailSubject := "Domain has been claimed"
+	expectMailSubject := "Your sign-in has changed"
 	tests := []struct {
 		name string
 		test func(*gomock.Controller, *mock.MockQueries, *mock.MockCommands) (fields, args, wantLegacy)
@@ -1092,7 +1092,7 @@ func Test_userNotifierLegacy_reduceDomainClaimed(t *testing.T) {
 }
 
 func Test_userNotifierLegacy_reducePasswordlessCodeRequested(t *testing.T) {
-	expectMailSubject := "Add Passkey Login"
+	expectMailSubject := "Set up a passkey"
 	tests := []struct {
 		name string
 		test func(*gomock.Controller, *mock.MockQueries, *mock.MockCommands) (fields, args, wantLegacy)
@@ -1367,7 +1367,7 @@ func Test_userNotifierLegacy_reducePasswordlessCodeRequested(t *testing.T) {
 }
 
 func Test_userNotifierLegacy_reducePasswordChanged(t *testing.T) {
-	expectMailSubject := "Password of user has changed"
+	expectMailSubject := "Password changed"
 	tests := []struct {
 		name string
 		test func(*gomock.Controller, *mock.MockQueries, *mock.MockCommands) (fields, args, wantLegacy)
@@ -1507,7 +1507,7 @@ func Test_userNotifierLegacy_reducePasswordChanged(t *testing.T) {
 }
 
 func Test_userNotifierLegacy_reduceOTPEmailChallenged(t *testing.T) {
-	expectMailSubject := "Verify OTP"
+	expectMailSubject := "Your sign-in code"
 	tests := []struct {
 		name string
 		test func(*gomock.Controller, *mock.MockQueries, *mock.MockCommands) (fields, args, wantLegacy)

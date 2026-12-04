@@ -1,23 +1,23 @@
 InitCode:
-  Title: Initialize User
-  PreHeader: Initialize User
-  Subject: Initialize User
+  Title: Set up your account
+  PreHeader: Set up your account
+  Subject: Set up your account
   Greeting: Hello {{.DisplayName}},
-  Text: This user was created. Use the username {{.PreferredLoginName}} to login. Please click the button below to finish the initialization process. (Code {{.Code}}) If you didn't ask for this mail, please ignore it.
-  ButtonText: Finish initialization
+  Text: Your account ({{.PreferredLoginName}}) is ready. Use the button below to finish setting it up, or enter code {{.Code}}. If you weren't expecting this, you can ignore this email.
+  ButtonText: Set up account
 PasswordReset:
-  Title: Reset password
-  PreHeader: Reset password
-  Subject: Reset password
+  Title: Reset your password
+  PreHeader: Reset your password
+  Subject: Reset your password
   Greeting: Hello {{.DisplayName}},
-  Text: We received a password reset request. Please use the button below to reset your password. (Code {{.Code}}) If you didn't ask for this mail, please ignore it.
+  Text: Use the button below to reset your password, or enter code {{.Code}}. If you didn't request this, you can ignore this email.
   ButtonText: Reset password
 VerifyEmail:
-  Title: Verify email
-  PreHeader: Verify email
-  Subject: Verify email
+  Title: Verify your email
+  PreHeader: Verify your email
+  Subject: Verify your email
   Greeting: Hello {{.DisplayName}},
-  Text: A new email has been added. Please use the button below to verify your email. (Code {{.Code}}) If you didn't add a new email, please ignore this email.
+  Text: Use the button below to verify your email address, or enter code {{.Code}}. If you didn't request this, you can ignore this email.
   ButtonText: Verify email
 VerifyPhone:
   Title: Verify phone
@@ -27,42 +27,42 @@ VerifyPhone:
   Text: A new phone number has been added. Please use the following code to verify it {{.Code}}
   ButtonText: Verify phone
 VerifyEmailOTP:
-  Title: Verify OTP
-  PreHeader: Verify OTP
-  Subject: Verify OTP
+  Title: Your sign-in code
+  PreHeader: Your sign-in code
+  Subject: Your sign-in code
   Greeting: Hello {{.DisplayName}},
-  Text: Please use the OTP {{.OTP}} to authenticate within the next five minutes or click the "Authenticate" button.
-  ButtonText: Authenticate
+  Text: Your sign-in code is {{.OTP}}. It expires in 5 minutes.
+  ButtonText: Sign in
 VerifySMSOTP:
   Text: >-
     {{.OTP}} is your OTP for {{ .Domain }}. Use it within the next {{.Expiry}}.
     
     @{{.Domain}} #{{.OTP}}
 DomainClaimed:
-  Title: Domain has been claimed
-  PreHeader: Change email / username
-  Subject: Domain has been claimed
+  Title: Your sign-in has changed
+  PreHeader: Your sign-in has changed
+  Subject: Your sign-in has changed
   Greeting: Hello {{.DisplayName}},
-  Text: The domain {{.Domain}} has been claimed by an organization. Your current user {{.Username}} is not part of this organization. Therefore you'll have to change your email when you login. We have created a temporary username ({{.TempUsername}}) for this login.
-  ButtonText: Login
+  Text: "{{.Domain}} was claimed by an organization. Sign in with temporary username {{.TempUsername}} to update your email address."
+  ButtonText: Sign in
 PasswordlessRegistration:
-  Title: Add Passkey Login
-  PreHeader: Add Passkey Login
-  Subject: Add Passkey Login
+  Title: Set up a passkey
+  PreHeader: Set up a passkey
+  Subject: Set up a passkey
   Greeting: Hello {{.DisplayName}},
-  Text: We received a request to add a token for passkey login. Please use the button below to add your token or device for passkey login.
-  ButtonText: Add Passkey Login
+  Text: Use the button below to add a passkey to your account. If you didn't request this, you can ignore this email.
+  ButtonText: Add passkey
 PasswordChange:
-  Title: Password of user has changed
-  PreHeader: Change password
-  Subject: Password of user has changed
+  Title: Password changed
+  PreHeader: Password changed
+  Subject: Password changed
   Greeting: Hello {{.DisplayName}},
-  Text: The password of your user has changed. If this change was not done by you, please be advised to immediately reset your password.
+  Text: Your password was changed. If you didn't make this change, reset your password immediately.
   ButtonText: Login
 InviteUser:
-  Title: Invitation to {{.ApplicationName}}
-  PreHeader: Invitation to {{.ApplicationName}}
-  Subject: Invitation to {{.ApplicationName}}
+  Title: You're invited to {{.ApplicationName}}
+  PreHeader: You're invited to {{.ApplicationName}}
+  Subject: You're invited to {{.ApplicationName}}
   Greeting: Hello {{.DisplayName}},
-  Text: Your user has been invited to {{.ApplicationName}}. Please click the button below to finish the invite process. If you didn't ask for this mail, please ignore it.
+  Text: You've been invited to join {{.ApplicationName}}. Use the button below to accept. If you weren't expecting this, you can ignore this email.
   ButtonText: Accept invite

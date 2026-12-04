@@ -102,7 +102,7 @@ func Test_userNotifier_reduceNotificationRequested(t *testing.T) {
 				expectContent := fmt.Sprintf("%s%s/%s/%s", eventOrigin, assetsPath, policyID, logoURL)
 				w.message = &messages.Email{
 					Recipients:          []string{lastEmail},
-					Subject:             "Invitation to APP",
+					Subject:             "You're invited to APP",
 					Content:             expectContent,
 					TriggeringEventType: user.HumanInviteCodeAddedType,
 				}
@@ -222,7 +222,7 @@ func Test_userNotifier_reduceNotificationRequested(t *testing.T) {
 				expectContent := fmt.Sprintf("%s%s/%s/%s", eventOrigin, assetsPath, policyID, logoURL)
 				w.message = &messages.Email{
 					Recipients:          []string{verifiedEmail},
-					Subject:             "Domain has been claimed",
+					Subject:             "Your sign-in has changed",
 					Content:             expectContent,
 					TriggeringEventType: user.UserDomainClaimedType,
 				}
@@ -275,7 +275,7 @@ func Test_userNotifier_reduceNotificationRequested(t *testing.T) {
 				expectContent := fmt.Sprintf("%s%s/%s/%s", eventOrigin, assetsPath, policyID, logoURL)
 				w.message = &messages.Email{
 					Recipients:          []string{lastEmail},
-					Subject:             "Invitation to APP",
+					Subject:             "You're invited to APP",
 					Content:             expectContent,
 					TriggeringEventType: user.HumanInviteCodeAddedType,
 				}
@@ -335,7 +335,7 @@ func Test_userNotifier_reduceNotificationRequested(t *testing.T) {
 				expectContent := fmt.Sprintf("%s%s/%s/%s", eventOrigin, assetsPath, policyID, logoURL)
 				w.message = &messages.Email{
 					Recipients:          []string{lastEmail},
-					Subject:             "Invitation to APP",
+					Subject:             "You're invited to APP",
 					Content:             expectContent,
 					TriggeringEventType: user.HumanInviteCodeAddedType,
 				}
