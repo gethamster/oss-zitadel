@@ -113,7 +113,7 @@ service WebKeyService {
   // The newly created key will have the state `STATE_INITIAL` and is published to the public key endpoint.
   // Note that the JWKs OIDC endpoint returns a cacheable response.
   //
-  // If no key type is provided, a RSA key pair with 2048 bits and SHA256 hashing will be created.
+  // If no key type is provided, a RSA key pair with 4096 bits and SHA256 hashing will be created.
   //
   // Required permission:
   //   - `iam.web_key.write`
@@ -237,10 +237,10 @@ service WebKeyService {
 
 message CreateWebKeyRequest {
   // The key type to create (RSA, ECDSA, ED25519).
-  // If no key type is provided, a RSA key pair with 2048 bits and SHA256 hashing will be created.
+  // If no key type is provided, a RSA key pair with 4096 bits and SHA256 hashing will be created.
   oneof key {
     // Create a RSA key pair and specify the bit size and hashing algorithm.
-    // If no bits and hasher are provided, a RSA key pair with 2048 bits and SHA256 hashing will be created.
+    // If no bits and hasher are provided, a RSA key pair with 4096 bits and SHA256 hashing will be created.
     RSA rsa = 1;
     // Create a ECDSA key pair and specify the curve.
     // If no curve is provided, a ECDSA key pair with P-256 curve will be created.

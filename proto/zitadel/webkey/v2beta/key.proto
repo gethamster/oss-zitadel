@@ -50,11 +50,11 @@ message WebKey {
 }
 
 message RSA {
-  // Bit size of the RSA key. Default is 2048 bits.
+  // Bit size of the RSA key. Default is 4096 bits.
   RSABits bits = 1 [
     (validate.rules).enum = {defined_only: true, not_in: [0]},
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-      default: "RSA_BITS_2048";
+      default: "RSA_BITS_4096";
     }
   ];
   // Signing algorithm used. Default is SHA256.

@@ -27,7 +27,7 @@ func rsaToCrypto(config *webkey.RSA) *crypto.WebKeyRSAConfig {
 
 	switch config.GetBits() {
 	case webkey.RSABits_RSA_BITS_UNSPECIFIED:
-		out.Bits = crypto.RSABits2048
+		out.Bits = crypto.RSABits4096
 	case webkey.RSABits_RSA_BITS_2048:
 		out.Bits = crypto.RSABits2048
 	case webkey.RSABits_RSA_BITS_3072:
@@ -35,7 +35,7 @@ func rsaToCrypto(config *webkey.RSA) *crypto.WebKeyRSAConfig {
 	case webkey.RSABits_RSA_BITS_4096:
 		out.Bits = crypto.RSABits4096
 	default:
-		out.Bits = crypto.RSABits2048
+		out.Bits = crypto.RSABits4096
 	}
 
 	switch config.GetHasher() {
