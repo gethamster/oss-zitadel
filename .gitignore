@@ -104,7 +104,8 @@ go.work.sum
 CLAUDE.md
 .mcp.json
 .gemini/*
-.claude/
+.claude/*
+!.claude/skills/
 .cursor/
 .codex/
 .windsurf/
@@ -118,3 +119,4 @@ apps/docs/package-lock.json
 next-env.d.ts
 
 /dist-native/
+.nx/migrate-runs
