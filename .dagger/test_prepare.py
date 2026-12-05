@@ -33,7 +33,7 @@ class NativeCheckout(unittest.TestCase):
             metadata = prepare.native_metadata(root)
             self.assertEqual(metadata['sourceCommit'], commit)
             self.assertEqual(metadata['sourceTree'], tree)
-            self.assertEqual(metadata['version'], '4.21.0-system.1')
+            self.assertEqual(metadata['version'], '4.21.0-system.2')
             self.assertTrue(metadata['sharedPort'])
             self.assertEqual(metadata['sharedPortPatchSha256'], prepare.shared_port_patch_sha256())
             (root / prepare.SELF_FILE).write_text('not the reviewed patch')

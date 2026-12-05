@@ -10,6 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/zitadel/zitadel/internal/crypto"
+	"github.com/zitadel/zitadel/internal/domain"
 )
 
 func testViper(t *testing.T) *viper.Viper {
@@ -55,6 +56,28 @@ func TestLoadDefaultConfig_WebKeys(t *testing.T) {
 			assert.Equal(t, tt.curve, v.GetString("DefaultInstance.WebKeys.Config.EllipticCurve"))
 		})
 	}
+}
+
+func TestLoadDefaultConfig_AuthNKeySizes(t *testing.T) {
+	v := testViper(t)
+	require.NoError(t, loadDefaultConfigInto(v))
+	for _, name := range []string{"SecretGenerators.MachineKeySize", "SecretGenerators.ApplicationKeySize", "KeyConfig.Size"} {
+		t.Run(name, func(t *testing.T) {
+			size := v.GetInt("SystemDefaults." + name)
+			require.Equal(t, 4096, size)
+			// Exercise the same generator used when commands create these credentials.
+			private, _, err := domain.NewAuthNKeyPair(size)
+			require.NoError(t, err)
+			key, err := crypto.BytesToPrivateKey(private)
+			require.NoError(t, err)
+			assert.Equal(t, 4096, key.N.BitLen())
+		})
+	}
+	require.NoError(t, v.MergeConfig(strings.NewReader("SystemDefaults:\n  SecretGenerators:\n    MachineKeySize: 3072\n    ApplicationKeySize: 2048\n  KeyConfig:\n    Size: 2048\n")))
+	assert.Equal(t, 3072, v.GetInt("SystemDefaults.SecretGenerators.MachineKeySize"))
+	assert.Equal(t, 2048, v.GetInt("SystemDefaults.SecretGenerators.ApplicationKeySize"))
+	assert.Equal(t, 2048, v.GetInt("SystemDefaults.KeyConfig.Size"))
+	assert.Equal(t, 4096, v.GetInt("SystemDefaults.KeyConfig.CertificateSize"))
 }
 
 func TestLoadDefaultConfig_NonFIPSPasswordHasher(t *testing.T) {

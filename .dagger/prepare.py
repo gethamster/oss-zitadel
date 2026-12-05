@@ -172,7 +172,7 @@ def native_metadata(root=Path('.')):
         raise ValueError('The native self-gRPC patches were not applied')
     def git(ref):
         return subprocess.check_output(['git', '-C', str(root), 'rev-parse', ref], text=True).strip()
-    return {'version': '4.21.0-system.1', 'sourceCommit': git('HEAD'), 'sourceTree': git('HEAD^{tree}'),
+    return {'version': '4.21.0-system.2', 'sourceCommit': git('HEAD'), 'sourceTree': git('HEAD^{tree}'),
             'listenerPatchSha256': patch_sha256(BEFORE, AFTER),
             'sharedPort': True, 'sharedPortPatchSha256': shared_port_patch_sha256()}
 

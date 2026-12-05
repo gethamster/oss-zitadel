@@ -63,7 +63,7 @@ func Test_createWebKeyRequestToConfig(t *testing.T) {
 			name: "default",
 			args: args{&webkey.CreateWebKeyRequest{}},
 			want: &crypto.WebKeyRSAConfig{
-				Bits:   crypto.RSABits2048,
+				Bits:   crypto.RSABits4096,
 				Hasher: crypto.RSAHasherSHA256,
 			},
 		},
@@ -86,13 +86,21 @@ func Test_webKeyRSAConfigToCrypto(t *testing.T) {
 		want *crypto.WebKeyRSAConfig
 	}{
 		{
+			name: "nil RSA config",
+			args: args{nil},
+			want: &crypto.WebKeyRSAConfig{
+				Bits:   crypto.RSABits4096,
+				Hasher: crypto.RSAHasherSHA256,
+			},
+		},
+		{
 			name: "unspecified",
 			args: args{&webkey.RSA{
 				Bits:   webkey.RSABits_RSA_BITS_UNSPECIFIED,
 				Hasher: webkey.RSAHasher_RSA_HASHER_UNSPECIFIED,
 			}},
 			want: &crypto.WebKeyRSAConfig{
-				Bits:   crypto.RSABits2048,
+				Bits:   crypto.RSABits4096,
 				Hasher: crypto.RSAHasherSHA256,
 			},
 		},
@@ -136,7 +144,7 @@ func Test_webKeyRSAConfigToCrypto(t *testing.T) {
 				Hasher: 99,
 			}},
 			want: &crypto.WebKeyRSAConfig{
-				Bits:   crypto.RSABits2048,
+				Bits:   crypto.RSABits4096,
 				Hasher: crypto.RSAHasherSHA256,
 			},
 		},
