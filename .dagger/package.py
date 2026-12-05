@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import tarfile
 
+from prepare import native_metadata
+
 
 def package():
     go = lambda key: subprocess.check_output(['go', 'env', key], text=True).strip()
@@ -29,7 +31,7 @@ def package():
     with archive.open('rb') as stream:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     (output / 'component.json').write_text(json.dumps({'schema_version': 1, 'component': 'zitadel', 'platform': platform, 'loopbackOnly': True,
-        'archive': archive.name, 'sha256': digest, 'bytes': archive.stat().st_size}, sort_keys=True) + '\n')
+        'archive': archive.name, 'sha256': digest, 'bytes': archive.stat().st_size, **native_metadata()}, sort_keys=True) + '\n')
 
 
 if __name__ == '__main__':
