@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Neuen Web Key erstellen",
-          "DESCRIPTION": "Das Erstellen eines neuen Web Keys fügt ihn zu deiner Liste hinzu. Zitadel verwendet standardmäßig RSA2048-Schlüssel mit einem SHA256-Hasher.",
+          "DESCRIPTION": "Das Erstellen eines neuen Web Keys fügt ihn zu deiner Liste hinzu. Zitadel verwendet standardmäßig RSA4096-Schlüssel mit einem SHA256-Hasher.",
           "KEY_TYPE": "Schlüsseltyp",
           "BITS": "Bits",
           "HASHER": "Hasher",

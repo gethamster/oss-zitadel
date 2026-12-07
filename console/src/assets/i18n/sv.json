@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Skapa ny webbnyckel",
-          "DESCRIPTION": "Att skapa en ny webbnyckel lägger till den i din lista. Zitadel använder som standard RSA2048-nycklar med en SHA256-hasher.",
+          "DESCRIPTION": "Att skapa en ny webbnyckel lägger till den i din lista. Zitadel använder som standard RSA4096-nycklar med en SHA256-hasher.",
           "KEY_TYPE": "Nyckeltyp",
           "BITS": "Bitar",
           "HASHER": "Hasher",

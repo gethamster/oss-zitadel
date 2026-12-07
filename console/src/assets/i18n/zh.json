@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "创建新的 Web 密钥",
-          "DESCRIPTION": "创建新的 Web 密钥会将其添加到您的列表。Zitadel 默认使用 RSA2048 密钥和 SHA256 哈希算法。",
+          "DESCRIPTION": "创建新的 Web 密钥会将其添加到您的列表。Zitadel 默认使用 RSA4096 密钥和 SHA256 哈希算法。",
           "KEY_TYPE": "密钥类型",
           "BITS": "位数",
           "HASHER": "哈希算法",

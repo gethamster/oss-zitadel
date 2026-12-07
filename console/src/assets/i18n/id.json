@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Buat Kunci Web Baru",
-          "DESCRIPTION": "Membuat kunci web baru akan menambahkannya ke daftar Anda. Zitadel secara default menggunakan kunci RSA2048 dengan fungsi hash SHA256.",
+          "DESCRIPTION": "Membuat kunci web baru akan menambahkannya ke daftar Anda. Zitadel secara default menggunakan kunci RSA4096 dengan fungsi hash SHA256.",
           "KEY_TYPE": "Jenis Kunci",
           "BITS": "Bit",
           "HASHER": "Hasher",

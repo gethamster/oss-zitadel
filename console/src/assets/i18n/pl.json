@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Utwórz nowy klucz internetowy",
-          "DESCRIPTION": "Utworzenie nowego klucza internetowego doda go do Twojej listy. Zitadel domyślnie używa kluczy RSA2048 z haszowaniem SHA256.",
+          "DESCRIPTION": "Utworzenie nowego klucza internetowego doda go do Twojej listy. Zitadel domyślnie używa kluczy RSA4096 z haszowaniem SHA256.",
           "KEY_TYPE": "Typ klucza",
           "BITS": "Bity",
           "HASHER": "Haszowanie",

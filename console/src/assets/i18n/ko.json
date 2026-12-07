@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "새 웹 키 생성",
-          "DESCRIPTION": "새 웹 키를 생성하면 목록에 추가됩니다. Zitadel은 기본적으로 RSA2048 키와 SHA256 해시 알고리즘을 사용합니다.",
+          "DESCRIPTION": "새 웹 키를 생성하면 목록에 추가됩니다. Zitadel은 기본적으로 RSA4096 키와 SHA256 해시 알고리즘을 사용합니다.",
           "KEY_TYPE": "키 유형",
           "BITS": "비트",
           "HASHER": "해시 알고리즘",

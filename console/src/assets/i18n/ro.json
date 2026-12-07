@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Creează o nouă Cheie Web",
-          "DESCRIPTION": "Crearea unei noi chei web o va adăuga pe lista ta. Zitadel folosește implicit chei RSA2048 cu un algoritm de hash SHA256.",
+          "DESCRIPTION": "Crearea unei noi chei web o va adăuga pe lista ta. Zitadel folosește implicit chei RSA4096 cu un algoritm de hash SHA256.",
           "KEY_TYPE": "Tip de Cheie",
           "BITS": "Biti",
           "HASHER": "Algoritm de Hash",
