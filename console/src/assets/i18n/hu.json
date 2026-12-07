@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Új Webkulcs létrehozása",
-          "DESCRIPTION": "Egy új webkulcs létrehozása hozzáadja azt a listájához. A Zitadel alapértelmezés szerint RSA2048 kulcsokat használ SHA256 hasheléssel.",
+          "DESCRIPTION": "Egy új webkulcs létrehozása hozzáadja azt a listájához. A Zitadel alapértelmezés szerint RSA4096 kulcsokat használ SHA256 hasheléssel.",
           "KEY_TYPE": "Kulcstípus",
           "BITS": "Bitek",
           "HASHER": "Hasher",

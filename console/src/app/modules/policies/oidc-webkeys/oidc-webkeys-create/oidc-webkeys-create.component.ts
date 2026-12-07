@@ -33,7 +33,7 @@ export class OidcWebKeysCreateComponent {
 
   private buildRsaForm() {
     return this.fb.group({
-      bits: new FormControl<RSABits>(RSABits.RSA_BITS_2048, {
+      bits: new FormControl<RSABits>(RSABits.RSA_BITS_4096, {
         nonNullable: true,
         validators: [Validators.required],
       }),

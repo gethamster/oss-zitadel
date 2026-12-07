@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Vytvořit nový webový klíč",
-          "DESCRIPTION": "Vytvořením nového webového klíče jej přidáte do svého seznamu. Zitadel používá klíče RSA2048 s hashováním SHA256 jako výchozí.",
+          "DESCRIPTION": "Vytvořením nového webového klíče jej přidáte do svého seznamu. Zitadel používá klíče RSA4096 s hashováním SHA256 jako výchozí.",
           "KEY_TYPE": "Typ klíče",
           "BITS": "Bity",
           "HASHER": "Hasher",

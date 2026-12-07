@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Yeni Web Anahtarı Oluştur",
-          "DESCRIPTION": "Yeni bir web anahtarı oluşturmak bunu listenize ekler. Zitadel varsayılan olarak SHA256 hasher ile RSA2048 anahtarları kullanır.",
+          "DESCRIPTION": "Yeni bir web anahtarı oluşturmak bunu listenize ekler. Zitadel varsayılan olarak SHA256 hasher ile RSA4096 anahtarları kullanır.",
           "KEY_TYPE": "Anahtar Türü",
           "BITS": "Bit",
           "HASHER": "Hasher",

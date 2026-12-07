@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Créer une nouvelle Clé Web",
-          "DESCRIPTION": "Créer une nouvelle clé Web l'ajoutera à votre liste. Zitadel utilise par défaut des clés RSA2048 avec un hacheur SHA256.",
+          "DESCRIPTION": "Créer une nouvelle clé Web l'ajoutera à votre liste. Zitadel utilise par défaut des clés RSA4096 avec un hacheur SHA256.",
           "KEY_TYPE": "Type de Clé",
           "BITS": "Bits",
           "HASHER": "Hacheur",

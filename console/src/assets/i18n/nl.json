@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Nieuwe Websleutel aanmaken",
-          "DESCRIPTION": "Het aanmaken van een nieuwe websleutel voegt deze toe aan je lijst. Zitadel gebruikt standaard RSA2048-sleutels met een SHA256-hasher.",
+          "DESCRIPTION": "Het aanmaken van een nieuwe websleutel voegt deze toe aan je lijst. Zitadel gebruikt standaard RSA4096-sleutels met een SHA256-hasher.",
           "KEY_TYPE": "Sleuteltype",
           "BITS": "Bits",
           "HASHER": "Hasher",

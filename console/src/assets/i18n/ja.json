@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "新しいWebキーを作成",
-          "DESCRIPTION": "新しいWebキーを作成すると、リストに追加されます。ZitadelはデフォルトでRSA2048キーとSHA256ハッシュを使用します。",
+          "DESCRIPTION": "新しいWebキーを作成すると、リストに追加されます。ZitadelはデフォルトでRSA4096キーとSHA256ハッシュを使用します。",
           "KEY_TYPE": "キーの種類",
           "BITS": "ビット",
           "HASHER": "ハッシュ方式",

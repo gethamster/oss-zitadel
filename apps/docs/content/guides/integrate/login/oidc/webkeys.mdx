@@ -119,9 +119,9 @@ curl -L 'https://${CUSTOM_DOMAIN}/v2/web_keys' \
 The RSA generator config takes two enum values.
 
 - The `bits` fields determines the size of the RSA key:
-  - `RSA_BITS_2048` (**default**)
+  - `RSA_BITS_2048`
   - `RSA_BITS_3072`
-  - `RSA_BITS_4096`
+  - `RSA_BITS_4096` (**default**)
 - The `hasher` field sets the hash mode and
   determines the `alg` header value of the web key:
   - `RSA_HASHER_SHA256` results in the RS256 algorithm header. (**default**)

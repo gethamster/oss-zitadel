@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Crea una nuova Chiave Web",
-          "DESCRIPTION": "Creare una nuova chiave web la aggiungerà alla tua lista. Zitadel utilizza chiavi RSA2048 con hash SHA256 per impostazione predefinita.",
+          "DESCRIPTION": "Creare una nuova chiave web la aggiungerà alla tua lista. Zitadel utilizza chiavi RSA4096 con hash SHA256 per impostazione predefinita.",
           "KEY_TYPE": "Tipo di Chiave",
           "BITS": "Bit",
           "HASHER": "Hasher",
